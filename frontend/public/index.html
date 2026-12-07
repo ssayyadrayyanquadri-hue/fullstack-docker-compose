@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment Form</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 40px auto; }
+    input, textarea, button { width: 100%; margin-bottom: 12px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Submit Details</h2>
+  <form id="userForm">
+    <input type="text" name="name" placeholder="Full Name" required />
+    <input type="email" name="email" placeholder="Email Address" required />
+    <textarea name="message" placeholder="Message" rows="4"></textarea>
+    <button type="submit">Send to Flask</button>
+  </form>
+  <pre id="responseOutput"></pre>
+
+  <script>
+    document.getElementById('userForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = Object.fromEntries(new FormData(e.target));
+      
+      const res = await fetch('/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      const data = await res.json();
+      document.getElementById('responseOutput').textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
