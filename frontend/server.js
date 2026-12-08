@@ -11,12 +11,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Proxy route: forwards form submission from Express to Flask over Docker network
 app.post('/submit', async (req, res) => {
   try {
-    const backendUrl = process.env.BACKEND_URL || 'http://backend:5000/api/submit';
-    const response = await fetch(backendUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(req.body)
-    });
+ const baseUrl = process.env.BACKEND_URL || 'http://backend:5000';
+        const response = await fetch(`${baseUrl}/submit`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(req.body)
+        });
     const result = await response.json();
     res.status(response.status).json(result);
   } catch (error) {

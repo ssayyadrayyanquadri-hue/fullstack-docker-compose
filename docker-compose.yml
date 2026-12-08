@@ -17,7 +17,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - BACKEND_URL=http://backend:5000/api/submitdata
+      - BACKEND_URL=http://backend:5000
     depends_on:
       - backend
     networks:

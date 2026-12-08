@@ -4,7 +4,7 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-@app.route('/api/submit', methods=['POST'])
+@app.route('/submit', methods=['POST'])
 def handle_form():
     data = request.get_json() or request.form.to_dict()
     name = data.get('name', 'Guest')
